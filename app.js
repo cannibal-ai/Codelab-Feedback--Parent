@@ -8,7 +8,7 @@
   const BRANCHES = {
     mtt: {
       name: 'เมืองทองธานี', teachers: [
-        { name: 'ครูไผ่', photo: 'teacher/1.jpg' }, { name: 'ครูฟลุ็ค', photo: 'teacher/2.jpg' },
+        { name: 'ครูไผ่', photo: 'teacher/1.jpg' }, { name: 'ครูฟลุ๊ค', photo: 'teacher/2.jpg' },
         { name: 'ครูโดนัท', photo: 'teacher/3.jpg' }, { name: 'ครูเชา', photo: 'teacher/4.jpg' },
         { name: 'ครูเฟรม', photo: 'teacher/15.jpg' }, { name: 'ครูโฟกัส', photo: 'teacher/16.jpg' }
       ]
