@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="แบบประเมินความพึงพอใจหลังจบคอร์ส CodeLab Thailand">
+  <title>แบบประเมินหลังจบคอร์ส | CodeLab Thailand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="topbar"></div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>CodeLab Thailand</span><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="lang-button active" data-language="th" aria-pressed="true">ไทย</button><button type="button" class="lang-button" data-language="en" aria-pressed="false">English</button></div></div>
+      <div class="eyebrow">Course feedback</div>
+      <h1>แบบประเมินความพึงพอใจหลังจบคอร์ส</h1>
+      <p>ความคิดเห็นของท่านช่วยให้เราพัฒนาการสอน การประสานงาน และหลักสูตรให้ดียิ่งขึ้น</p>
+      <p class="note">แบบประเมินนี้มี 31 ข้อ ใช้เวลาประมาณ 5–7 นาที ชื่อเล่นนักเรียนและข้อเสนอแนะเป็นคำถามไม่บังคับตอบ
+      </p>
+    </header>
+    <div class="progress-wrap" aria-label="ความคืบหน้าแบบประเมิน">
+      <div class="progress-track">
+        <div class="progress-bar" id="progress"></div>
+      </div>
+      <span class="progress-text" id="progressText">0 / 31 ข้อ</span>
+    </div>
+    <form id="survey">
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">01</div>
+          <div>
+            <h2>ข้อมูลทั่วไป</h2>
+            <p>ข้อมูลสำหรับแยกวิเคราะห์ผลตามสาขา หลักสูตร และทีมผู้สอน</p>
+          </div>
+        </div>
+        <div class="question">
+          <p class="qtitle">1. สาขาที่นักเรียนเรียน <span class="required">จำเป็น</span></p>
+          <div class="choices cols"><label class="choice"><input required type="radio" name="branch"
+                value="เมืองทองธานี"><span>เมืองทองธานี</span></label><label class="choice"><input type="radio"
+                name="branch" value="พระราม 2"><span>พระราม 2</span></label></div>
+        </div>
+        <div class="question"><p class="qtitle">2. หลักสูตรที่นักเรียนเรียน <span class="required">จำเป็น</span></p>
+          <div class="choices cols">
+            <label class="choice"><input type="radio" name="course" value="VEXGO" required><span>VEXGO</span></label>
+            <label class="choice"><input type="radio" name="course" value="VEXIQ"><span>VEXIQ</span></label>
+            <label class="choice"><input type="radio" name="course" value="PYTHON"><span>PYTHON</span></label>
+            <label class="choice"><input type="radio" name="course" value="MakerZero"><span>MakerZero</span></label>
+            <label class="choice"><input type="radio" name="course" value="Pre-Competition VEX IQ"><span>Pre-Competition VEX IQ</span></label>
+            <label class="choice"><input type="radio" name="course" value="Competition VEX IQ"><span>Competition VEX IQ</span></label>
+            <label class="choice"><input type="radio" name="course" value="V5"><span>V5</span></label>
+            <label class="choice"><input type="radio" name="course" value="อื่น ๆ" id="courseOtherChoice"><span>อื่น ๆ</span></label>
+          </div>
+          <div id="courseOtherField" class="hidden"><label class="qtitle" for="course_other">โปรดระบุหลักสูตร <span class="required">จำเป็น</span></label><input class="text-input" id="course_other" name="course_other" type="text" placeholder="พิมพ์ชื่อหลักสูตร"></div>
+        </div>
+        <div class="question"><label class="qtitle" for="student_nickname">3. ชื่อเล่นนักเรียน <span
+              class="hint-inline">ไม่บังคับตอบ</span></label><input class="text-input" id="student_nickname"
+            name="student_nickname" type="text" placeholder="ระบุชื่อเล่น (ถ้าสะดวก)"></div>
+        <div class="question"><p class="qtitle">4. ชื่อคุณครูผู้สอน <span class="required">จำเป็น</span></p>
+          <div id="teacherChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อคุณครู</p></div>
+        </div>
+        <div class="question"><p class="qtitle">5. ชื่อแอดมินผู้ประสานงาน <span class="required">จำเป็น</span></p>
+          <div id="adminChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อแอดมิน</p></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">02</div>
+          <div>
+            <h2>ประเมินคุณครูผู้สอน</h2>
+            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+          </div>
+        </div>
+        <div id="teacherRatings"></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">03</div>
+          <div>
+            <h2>ประเมินแอดมิน</h2>
+            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+          </div>
+        </div>
+        <div id="adminRatings"></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">04</div>
+          <div>
+            <h2>ผลลัพธ์การเรียนและหลักสูตร</h2>
+            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+          </div>
+        </div>
+        <div id="learningRatings"></div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">05</div>
+          <div>
+            <h2>ประสบการณ์การรับบริการ</h2>
+            <p>เลือกได้มากกว่า 1 ข้อ</p>
+          </div>
+        </div>
+        <div class="question">
+          <p class="qtitle">1. ตลอดระยะเวลาที่นักเรียนเรียนในคอร์สที่ผ่านมา ท่านเคยพบปัญหาใดบ้าง</p>
+          <div class="choices cols" id="issues"></div>
+        </div>
+        <div class="question">
+          <p class="qtitle">2. ปัจจัยใดมีผลต่อการตัดสินใจเรียนต่อหรือไม่เรียนต่อของท่าน</p>
+          <div class="choices cols" id="continuationFactors"></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-head">
+          <div class="section-num">06</div>
+          <div>
+            <h2>ข้อเสนอแนะเพิ่มเติม</h2>
+            <p>ไม่บังคับตอบ</p>
+          </div>
+        </div>
+        <div class="question"><label class="qtitle" for="impression">1.
+            มีสิ่งใดที่ท่านประทับใจในการเรียนหรือการรับบริการครั้งนี้</label><textarea id="impression" name="impression"
+            placeholder="แบ่งปันสิ่งที่ประทับใจ (ถ้ามี)"></textarea></div>
+        <div class="question"><label class="qtitle" for="appreciation">2.
+            มีคุณครูหรือแอดมินท่านใดที่ท่านอยากชื่นชมเป็นพิเศษ เพราะเหตุใด</label><textarea id="appreciation"
+            name="appreciation" placeholder="ระบุชื่อและเหตุผล (ถ้ามี)"></textarea></div>
+        <div class="question"><label class="qtitle" for="teacher_suggestion">3.
+            มีสิ่งใดที่ท่านอยากให้คุณครูปรับปรุงเพิ่มเติม</label><textarea id="teacher_suggestion"
+            name="teacher_suggestion" placeholder="ข้อเสนอแนะถึงคุณครู (ถ้ามี)"></textarea></div>
+        <div class="question"><label class="qtitle" for="admin_suggestion">4.
+            มีสิ่งใดที่ท่านอยากให้แอดมินปรับปรุงเพิ่มเติม</label><textarea id="admin_suggestion" name="admin_suggestion"
+            placeholder="ข้อเสนอแนะถึงแอดมิน (ถ้ามี)"></textarea></div>
+        <div class="question"><label class="qtitle" for="other_suggestion">5. มีข้อเสนอแนะอื่น ๆ
+            ที่อยากให้ทีมบริหารรับทราบหรือไม่</label><textarea id="other_suggestion" name="other_suggestion"
+            placeholder="ข้อเสนอแนะเพิ่มเติม (ถ้ามี)"></textarea></div>
+      </section>
+      <div class="footer"><button class="submit" id="submitBtn" type="submit">ส่งแบบประเมิน <span
+            aria-hidden="true">→</span></button>
+        <p class="privacy">โปรดหลีกเลี่ยงการใส่ข้อมูลส่วนตัวที่ไม่จำเป็นในช่องข้อเสนอแนะ</p>
+      </div>
+    </form>
+    <section class="success" id="success" role="status">
+      <div class="success-icon">✓</div>
+      <h2>ขอบคุณสำหรับความคิดเห็น</h2>
+      <p>ทีมงาน CodeLab Thailand จะนำคำตอบไปใช้พัฒนาการสอน การประสานงาน และหลักสูตร</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
