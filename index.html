@@ -61,12 +61,6 @@
         <div class="question"><label class="qtitle" for="student_nickname">3. ชื่อเล่นนักเรียน <span
               class="hint-inline">ไม่บังคับตอบ</span></label><input class="text-input" id="student_nickname"
             name="student_nickname" type="text" placeholder="ระบุชื่อเล่น (ถ้าสะดวก)"></div>
-        <div class="question"><p class="qtitle">4. ชื่อคุณครูผู้สอน <span class="required">จำเป็น</span></p>
-          <div id="teacherChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อคุณครู</p></div>
-        </div>
-        <div class="question"><p class="qtitle">5. ชื่อแอดมินผู้ประสานงาน <span class="required">จำเป็น</span></p>
-          <div id="adminChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อแอดมิน</p></div>
-        </div>
       </section>
       <section class="section">
         <div class="section-head">
@@ -76,7 +70,13 @@
             <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
           </div>
         </div>
+        <div class="question"><p class="qtitle">ชื่อคุณครูผู้สอน <span class="required">จำเป็น</span></p>
+          <div id="teacherChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อคุณครู</p></div>
+        </div>
         <div id="teacherRatings"></div>
+        <div class="question"><label class="qtitle" for="teacher_suggestion">มีสิ่งใดที่ท่านอยากให้คุณครูปรับปรุงเพิ่มเติม <span
+              class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="teacher_suggestion"
+            name="teacher_suggestion" placeholder="ข้อเสนอแนะถึงคุณครู (ถ้ามี)"></textarea></div>
       </section>
       <section class="section">
         <div class="section-head">
@@ -86,7 +86,13 @@
             <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
           </div>
         </div>
+        <div class="question"><p class="qtitle">ชื่อแอดมินผู้ประสานงาน <span class="required">จำเป็น</span></p>
+          <div id="adminChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อแอดมิน</p></div>
+        </div>
         <div id="adminRatings"></div>
+        <div class="question"><label class="qtitle" for="admin_suggestion">มีสิ่งใดที่ท่านอยากให้แอดมินปรับปรุงเพิ่มเติม <span
+              class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="admin_suggestion" name="admin_suggestion"
+            placeholder="ข้อเสนอแนะถึงแอดมิน (ถ้ามี)"></textarea></div>
       </section>
       <section class="section">
         <div class="section-head">
@@ -129,13 +135,7 @@
         <div class="question"><label class="qtitle" for="appreciation">2.
             มีคุณครูหรือแอดมินท่านใดที่ท่านอยากชื่นชมเป็นพิเศษ เพราะเหตุใด</label><textarea id="appreciation"
             name="appreciation" placeholder="ระบุชื่อและเหตุผล (ถ้ามี)"></textarea></div>
-        <div class="question"><label class="qtitle" for="teacher_suggestion">3.
-            มีสิ่งใดที่ท่านอยากให้คุณครูปรับปรุงเพิ่มเติม</label><textarea id="teacher_suggestion"
-            name="teacher_suggestion" placeholder="ข้อเสนอแนะถึงคุณครู (ถ้ามี)"></textarea></div>
-        <div class="question"><label class="qtitle" for="admin_suggestion">4.
-            มีสิ่งใดที่ท่านอยากให้แอดมินปรับปรุงเพิ่มเติม</label><textarea id="admin_suggestion" name="admin_suggestion"
-            placeholder="ข้อเสนอแนะถึงแอดมิน (ถ้ามี)"></textarea></div>
-        <div class="question"><label class="qtitle" for="other_suggestion">5. มีข้อเสนอแนะอื่น ๆ
+        <div class="question"><label class="qtitle" for="other_suggestion">3. มีข้อเสนอแนะอื่น ๆ
             ที่อยากให้ทีมบริหารรับทราบหรือไม่</label><textarea id="other_suggestion" name="other_suggestion"
             placeholder="ข้อเสนอแนะเพิ่มเติม (ถ้ามี)"></textarea></div>
       </section>

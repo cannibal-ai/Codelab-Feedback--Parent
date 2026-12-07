@@ -374,32 +374,103 @@ textarea {
 
 /* Wizard */
 
+.wizard-section-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border: 2px solid #f3dc86;
+    border-radius: 22px;
+    background: #fff8de;
+}
+
+.wizard-section-banner .section-num {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+}
+
+.wizard-section-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.wizard-section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wizard-section-banner h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.wizard-section-badge {
+    padding: 3px 10px;
+    border: 1px solid #eed272;
+    border-radius: 999px;
+    background: #fff;
+    color: #7a5c00;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wizard-section-banner p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 .wizard-page {
     position: relative;
     overflow: hidden;
-    padding: 24px 26px;
+    padding: 26px 26px 24px;
     border: 2px solid #f0edf5;
     border-radius: 28px;
     background: #fff;
     box-shadow: 0 8px 0 #eeebf2;
 }
 
-.wizard-page .section-head {
-    margin-bottom: 18px;
+.wizard-page .question {
+    padding: 0;
+    border-top: 0;
 }
 
-.wizard-page .question {
-    padding: 8px 0;
-    border-top: 0;
+.wizard-page .qtitle {
+    margin: 0 0 16px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.wizard-page .qtitle .required,
+.wizard-page .qtitle .hint-inline {
+    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wizard-page #courseOtherField .qtitle {
+    margin: 14px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.wizard-page .rating-key {
+    margin: 0 0 14px;
 }
 
 .wizard-page .rating-row {
     margin: 0;
-}
-
-.step-counter {
-    color: var(--muted);
-    font-size: 13px;
+    padding: 16px 18px;
 }
 
 .wizard-nav {
@@ -582,9 +653,24 @@ textarea {
         min-height: 58px;
     }
 
+    .wizard-section-banner {
+        padding: 12px 14px;
+        gap: 11px;
+        border-radius: 18px;
+    }
+
+    .wizard-section-banner h2 {
+        font-size: 17px;
+    }
+
     .wizard-page {
-        padding: 19px 16px;
+        padding: 20px 16px;
         border-radius: 24px;
+    }
+
+    .wizard-page .qtitle {
+        margin-bottom: 14px;
+        font-size: 18px;
     }
 
     .wizard-nav button {

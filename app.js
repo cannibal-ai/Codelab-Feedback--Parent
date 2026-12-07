@@ -124,20 +124,39 @@
   const steps = [];
   const addQuestionStep = (sectionIndex, content, checkboxName = null, helperText = '') => {
     const section = sections[sectionIndex];
-    const heading = section.querySelector('h2').textContent;
+    const heading = section.querySelector('h2').textContent.trim();
+    const subtitle = section.querySelector('.section-head p')?.textContent.trim() || '';
     const panel = document.createElement('section');
     panel.className = 'section wizard-page hidden';
-    panel.innerHTML = `<div class="section-head"><div class="section-num">${String(sectionIndex + 1).padStart(2, '0')}</div><div><h2>${escapeHtml(heading)}</h2><p class="step-counter">ข้อ ${steps.length + 1} จาก ${totalQuestions}</p></div></div>`;
-    const question = document.createElement('div');
-    question.className = 'question';
-    if (helperText) {
-      const hint = document.createElement('p');
-      hint.className = 'hint rating-key';
-      hint.textContent = helperText;
-      question.append(hint);
+    panel.dataset.sectionIndex = String(sectionIndex + 1);
+    panel.dataset.sectionNum = String(sectionIndex + 1).padStart(2, '0');
+    panel.dataset.sectionTitle = heading;
+    panel.dataset.sectionDesc = subtitle;
+
+    let questionBlock;
+    if (content.classList.contains('question')) {
+      questionBlock = content;
+    } else {
+      questionBlock = document.createElement('div');
+      questionBlock.className = 'question';
+      const ratingLabel = content.querySelector('.rating-label');
+      if (ratingLabel) {
+        const title = document.createElement('p');
+        title.className = 'qtitle';
+        title.textContent = ratingLabel.textContent;
+        ratingLabel.remove();
+        questionBlock.append(title);
+      }
+      if (helperText) {
+        const hint = document.createElement('p');
+        hint.className = 'hint rating-key';
+        hint.textContent = helperText;
+        questionBlock.append(hint);
+      }
+      questionBlock.append(content);
     }
-    question.append(content);
-    panel.append(question);
+
+    panel.append(questionBlock);
     panel.dataset.checkboxName = checkboxName || '';
     const nav = document.createElement('div');
     nav.className = 'wizard-nav';
@@ -146,29 +165,46 @@
     steps.push(panel);
   };
 
-  // Each general, experience, and comment prompt gets its own page.
-  [...sections[0].querySelectorAll('.question')].forEach(node => addQuestionStep(0, node));
-  // Split each rating criterion into an individual page.
-  [[1, 'teacherRatings'], [2, 'adminRatings'], [3, 'learningRatings']].forEach(([sectionIndex, target]) => {
-    const rows = [...document.querySelectorAll(`#${target} .rating-row`)];
-    const ratingKey = 'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · N/A = ไม่สามารถประเมินได้';
-    rows.forEach(row => addQuestionStep(sectionIndex, row, null, ratingKey));
-  });
-  [...sections[4].querySelectorAll('.question')].forEach((node, index) => {
-    const name = index === 0 ? 'issues' : 'continuation_factors';
-    addQuestionStep(4, node, name);
-  });
-  [...sections[5].querySelectorAll('.question')].forEach(node => addQuestionStep(5, node));
+  // Build wizard steps in section DOM order, splitting rating criteria into individual pages.
+  const ratingKey = 'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · N/A = ไม่สามารถประเมินได้';
+  const addSectionSteps = (sectionIndex, ratingTarget = null) => {
+    [...sections[sectionIndex].children].forEach(child => {
+      if (child.classList.contains('question')) {
+        const checkboxName = child.querySelector('#issues') ? 'issues' : child.querySelector('#continuationFactors') ? 'continuation_factors' : null;
+        addQuestionStep(sectionIndex, child, checkboxName);
+      } else if (ratingTarget && child.id === ratingTarget) {
+        [...child.querySelectorAll('.rating-row')].forEach(row => addQuestionStep(sectionIndex, row, null, ratingKey));
+      }
+    });
+  };
+  addSectionSteps(0);
+  addSectionSteps(1, 'teacherRatings');
+  addSectionSteps(2, 'adminRatings');
+  addSectionSteps(3, 'learningRatings');
+  addSectionSteps(4);
+  addSectionSteps(5);
+
+  const sectionBanner = document.createElement('div');
+  sectionBanner.className = 'wizard-section-banner';
+  sectionBanner.innerHTML = '<div class="section-num" id="bannerNum"></div><div class="wizard-section-copy"><div class="wizard-section-top"><h2 id="bannerTitle"></h2><span class="wizard-section-badge" id="bannerBadge"></span></div><p id="bannerDesc"></p></div>';
 
   const wizard = document.createElement('div');
   wizard.id = 'wizard';
   steps.forEach(panel => wizard.append(panel));
-  form.prepend(wizard);
+  form.prepend(sectionBanner, wizard);
   sections.forEach(section => section.classList.add('hidden'));
   let currentStep = 0;
   const footer = form.querySelector('.footer');
   const progress = document.getElementById('progress');
   const progressText = document.getElementById('progressText');
+  function updateSectionBanner(panel) {
+    document.getElementById('bannerNum').textContent = panel.dataset.sectionNum;
+    document.getElementById('bannerTitle').textContent = translateText(panel.dataset.sectionTitle);
+    document.getElementById('bannerDesc').textContent = translateText(panel.dataset.sectionDesc);
+    document.getElementById('bannerBadge').textContent = currentLanguage === 'en'
+      ? `Part ${panel.dataset.sectionIndex} of ${sections.length}`
+      : `หมวด ${panel.dataset.sectionIndex} จาก ${sections.length}`;
+  }
   function showStep(index) {
     currentStep = Math.max(0, Math.min(index, steps.length - 1));
     steps.forEach((panel, i) => panel.classList.toggle('hidden', i !== currentStep));
@@ -178,7 +214,7 @@
     footer.classList.toggle('hidden', currentStep !== steps.length - 1);
     progress.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
     progressText.textContent = currentLanguage === 'en' ? `Question ${currentStep + 1} of ${steps.length}` : `ข้อ ${currentStep + 1} จาก ${steps.length}`;
-    panel.querySelector('.step-counter').textContent = currentLanguage === 'en' ? `Question ${currentStep + 1} of ${steps.length}` : `ข้อ ${currentStep + 1} จาก ${steps.length}`;
+    updateSectionBanner(panel);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function validateStep(panel) {
@@ -279,6 +315,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
+      if (sectionBanner.contains(node)) continue;
       if (!sourceText.has(node)) sourceText.set(node, node.nodeValue);
       const original = sourceText.get(node);
       if (language === 'th') { node.nodeValue = original; continue; }
@@ -305,7 +342,7 @@
       button.setAttribute('aria-pressed', String(active));
     });
     progressText.textContent = language === 'en' ? `Question ${currentStep + 1} of ${steps.length}` : `ข้อ ${currentStep + 1} จาก ${steps.length}`;
-    steps[currentStep].querySelector('.step-counter').textContent = progressText.textContent;
+    updateSectionBanner(steps[currentStep]);
   }
   document.querySelectorAll('.lang-button').forEach(button => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
   applyLanguage(currentLanguage);
