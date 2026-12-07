@@ -247,6 +247,7 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'ข้อเสนอแนะถึงแอดมิน (ถ้ามี)': 'Suggestions for the admin (optional)',
     'ข้อเสนอแนะเพิ่มเติม (ถ้ามี)': 'Additional suggestions (optional)',
     'ส่งแบบประเมิน': 'Submit survey',
+    'เริ่มทำแบบประเมิน': 'Start survey',
     'โปรดหลีกเลี่ยงการใส่ข้อมูลส่วนตัวที่ไม่จำเป็นในช่องข้อเสนอแนะ': 'Please avoid including unnecessary personal information in your comments.',
     'ขอบคุณสำหรับความคิดเห็น': 'Thank you for your feedback',
     'ทีมงาน CodeLab Thailand จะนำคำตอบไปใช้พัฒนาการสอน การประสานงาน และหลักสูตร': 'The CodeLab Thailand team will use your responses to improve teaching, coordination, and courses.',

@@ -184,37 +184,59 @@
   addSectionSteps(4);
   addSectionSteps(5);
 
-  const sectionBanner = document.createElement('div');
-  sectionBanner.className = 'wizard-section-banner';
-  sectionBanner.innerHTML = '<div class="section-num" id="bannerNum"></div><div class="wizard-section-copy"><div class="wizard-section-top"><h2 id="bannerTitle"></h2><span class="wizard-section-badge" id="bannerBadge"></span></div><p id="bannerDesc"></p></div>';
+  const hero = document.querySelector('.hero');
+  const heroIntro = document.getElementById('heroIntro');
+  const heroSection = document.getElementById('heroSection');
+  const heroSectionEyebrow = document.getElementById('heroSectionEyebrow');
+  const heroSectionTitle = document.getElementById('heroSectionTitle');
+  const heroSectionDesc = document.getElementById('heroSectionDesc');
+  const progressWrap = document.querySelector('.progress-wrap');
+  const startSurveyBtn = document.getElementById('startSurveyBtn');
 
   const wizard = document.createElement('div');
   wizard.id = 'wizard';
   steps.forEach(panel => wizard.append(panel));
-  form.prepend(sectionBanner, wizard);
+  form.prepend(wizard);
   sections.forEach(section => section.classList.add('hidden'));
+  let hasStarted = false;
   let currentStep = 0;
   const footer = form.querySelector('.footer');
   const progress = document.getElementById('progress');
   const progressText = document.getElementById('progressText');
-  function updateSectionBanner(panel) {
-    document.getElementById('bannerNum').textContent = panel.dataset.sectionNum;
-    document.getElementById('bannerTitle').textContent = translateText(panel.dataset.sectionTitle);
-    document.getElementById('bannerDesc').textContent = translateText(panel.dataset.sectionDesc);
-    document.getElementById('bannerBadge').textContent = currentLanguage === 'en'
+  function updateSectionHeader(panel) {
+    heroSectionEyebrow.textContent = currentLanguage === 'en'
       ? `Part ${panel.dataset.sectionIndex} of ${sections.length}`
-      : `หมวด ${panel.dataset.sectionIndex} จาก ${sections.length}`;
+      : `หมวดที่ ${panel.dataset.sectionIndex} จาก ${sections.length}`;
+    heroSectionTitle.textContent = translateText(panel.dataset.sectionTitle);
+    heroSectionDesc.textContent = translateText(panel.dataset.sectionDesc);
+  }
+  function showIntro() {
+    hasStarted = false;
+    hero.classList.remove('hero-compact');
+    heroIntro.classList.remove('hidden');
+    heroSection.classList.add('hidden');
+    progressWrap.classList.add('hidden');
+    form.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function startSurvey() {
+    hasStarted = true;
+    hero.classList.add('hero-compact');
+    heroIntro.classList.add('hidden');
+    heroSection.classList.remove('hidden');
+    progressWrap.classList.remove('hidden');
+    form.classList.remove('hidden');
+    showStep(currentStep);
   }
   function showStep(index) {
     currentStep = Math.max(0, Math.min(index, steps.length - 1));
     steps.forEach((panel, i) => panel.classList.toggle('hidden', i !== currentStep));
     const panel = steps[currentStep];
-    panel.querySelector('.btn-back').disabled = currentStep === 0;
     panel.querySelector('.btn-next').classList.toggle('hidden', currentStep === steps.length - 1);
     footer.classList.toggle('hidden', currentStep !== steps.length - 1);
     progress.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
     progressText.textContent = currentLanguage === 'en' ? `Question ${currentStep + 1} of ${steps.length}` : `ข้อ ${currentStep + 1} จาก ${steps.length}`;
-    updateSectionBanner(panel);
+    updateSectionHeader(panel);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function validateStep(panel) {
@@ -234,9 +256,13 @@
     panel.querySelector('.btn-next').addEventListener('click', () => {
       if (validateStep(panel)) showStep(index + 1);
     });
-    panel.querySelector('.btn-back').addEventListener('click', () => showStep(index - 1));
+    panel.querySelector('.btn-back').addEventListener('click', () => {
+      if (index === 0) showIntro();
+      else showStep(index - 1);
+    });
   });
-  showStep(0);
+  startSurveyBtn.addEventListener('click', startSurvey);
+  showIntro();
 
   form.addEventListener('change', event => {
     if (event.target.name === 'branch') {
@@ -296,7 +322,8 @@
     try {
       await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
       form.classList.add('hidden');
-      document.querySelector('.progress-wrap').classList.add('hidden');
+      heroSection.classList.add('hidden');
+      progressWrap.classList.add('hidden');
       document.getElementById('success').style.display = 'block';
       document.getElementById('success').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (error) {
@@ -315,7 +342,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (sectionBanner.contains(node)) continue;
+      if (heroSection.contains(node)) continue;
       if (!sourceText.has(node)) sourceText.set(node, node.nodeValue);
       const original = sourceText.get(node);
       if (language === 'th') { node.nodeValue = original; continue; }
@@ -342,7 +369,7 @@
       button.setAttribute('aria-pressed', String(active));
     });
     progressText.textContent = language === 'en' ? `Question ${currentStep + 1} of ${steps.length}` : `ข้อ ${currentStep + 1} จาก ${steps.length}`;
-    updateSectionBanner(steps[currentStep]);
+    if (hasStarted) updateSectionHeader(steps[currentStep]);
   }
   document.querySelectorAll('.lang-button').forEach(button => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
   applyLanguage(currentLanguage);

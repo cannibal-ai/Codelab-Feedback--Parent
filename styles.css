@@ -93,6 +93,37 @@ textarea {
     font-size: 13px;
 }
 
+.hero.hero-compact {
+    padding-bottom: 12px;
+}
+
+.hero-actions {
+    margin-top: 22px;
+}
+
+.btn-start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 0 4px 0 var(--yellow-dark);
+    font: 600 17px "Prompt", sans-serif;
+    cursor: pointer;
+}
+
+.btn-start:hover {
+    background: #ffca1b;
+}
+
+.btn-start:active {
+    transform: translateY(2px);
+}
+
 /* Language */
 
 .lang-toggle {
@@ -374,61 +405,6 @@ textarea {
 
 /* Wizard */
 
-.wizard-section-banner {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 20px;
-    border: 2px solid #f3dc86;
-    border-radius: 22px;
-    background: #fff8de;
-}
-
-.wizard-section-banner .section-num {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    font-size: 15px;
-}
-
-.wizard-section-copy {
-    flex: 1;
-    min-width: 0;
-}
-
-.wizard-section-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.wizard-section-banner h2 {
-    margin: 0;
-    color: var(--ink);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.wizard-section-badge {
-    padding: 3px 10px;
-    border: 1px solid #eed272;
-    border-radius: 999px;
-    background: #fff;
-    color: #7a5c00;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.wizard-section-banner p {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 13px;
-}
-
 .wizard-page {
     position: relative;
     overflow: hidden;
@@ -653,14 +629,8 @@ textarea {
         min-height: 58px;
     }
 
-    .wizard-section-banner {
-        padding: 12px 14px;
-        gap: 11px;
-        border-radius: 18px;
-    }
-
-    .wizard-section-banner h2 {
-        font-size: 17px;
+    .btn-start {
+        width: 100%;
     }
 
     .wizard-page {

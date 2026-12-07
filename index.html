@@ -18,19 +18,29 @@
   <main class="wrap">
     <header class="hero">
       <div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>CodeLab Thailand</span><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="lang-button active" data-language="th" aria-pressed="true">ไทย</button><button type="button" class="lang-button" data-language="en" aria-pressed="false">English</button></div></div>
-      <div class="eyebrow">Course feedback</div>
-      <h1>แบบประเมินความพึงพอใจหลังจบคอร์ส</h1>
-      <p>ความคิดเห็นของท่านช่วยให้เราพัฒนาการสอน การประสานงาน และหลักสูตรให้ดียิ่งขึ้น</p>
-      <p class="note">แบบประเมินนี้มี 31 ข้อ ใช้เวลาประมาณ 5–7 นาที ชื่อเล่นนักเรียนและข้อเสนอแนะเป็นคำถามไม่บังคับตอบ
-      </p>
+      <div id="heroIntro">
+        <div class="eyebrow">Course feedback</div>
+        <h1>แบบประเมินความพึงพอใจหลังจบคอร์ส</h1>
+        <p>ความคิดเห็นของท่านช่วยให้เราพัฒนาการสอน การประสานงาน และหลักสูตรให้ดียิ่งขึ้น</p>
+        <p class="note">แบบประเมินนี้มี 31 ข้อ ใช้เวลาประมาณ 5–7 นาที ชื่อเล่นนักเรียนและข้อเสนอแนะเป็นคำถามไม่บังคับตอบ
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-start" id="startSurveyBtn">เริ่มทำแบบประเมิน <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div id="heroSection" class="hidden">
+        <div class="eyebrow" id="heroSectionEyebrow"></div>
+        <h1 id="heroSectionTitle"></h1>
+        <p id="heroSectionDesc"></p>
+      </div>
     </header>
-    <div class="progress-wrap" aria-label="ความคืบหน้าแบบประเมิน">
+    <div class="progress-wrap hidden" aria-label="ความคืบหน้าแบบประเมิน">
       <div class="progress-track">
         <div class="progress-bar" id="progress"></div>
       </div>
       <span class="progress-text" id="progressText">0 / 31 ข้อ</span>
     </div>
-    <form id="survey">
+    <form id="survey" class="hidden">
       <section class="section">
         <div class="section-head">
           <div class="section-num">01</div>
