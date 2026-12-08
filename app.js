@@ -66,7 +66,7 @@
   ];
   const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const renderRating = (target, name, labels) => {
-    document.getElementById(target).innerHTML = `<p class="hint">เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · N/A = ไม่สามารถประเมินได้</p><div class="rating-list">${labels.map((label, index) => `<div class="rating-row"><div class="rating-label">${escapeHtml(label)}</div><div class="scale" role="radiogroup" aria-label="${escapeHtml(label)}">${['5', '4', '3', '2', '1', 'N/A'].map(value => `<label><input type="radio" name="${name}_${index + 1}" value="${value}" required><span>${value}</span></label>`).join('')}</div></div>`).join('')}</div>`;
+    document.getElementById(target).innerHTML = `<p class="hint">เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · ยังไม่มีประสบการณ์ / ประเมินไม่ได้</p><div class="rating-list">${labels.map((label, index) => `<div class="rating-row"><div class="rating-label">${escapeHtml(label)}</div><div class="scale" role="radiogroup" aria-label="${escapeHtml(label)}">${['5', '4', '3', '2', '1', 'ประเมินไม่ได้'].map(value => `<label><input type="radio" name="${name}_${index + 1}" value="${value}" required><span>${value}</span></label>`).join('')}</div></div>`).join('')}</div>`;
   };
   const renderChecks = (target, name, list) => {
     document.getElementById(target).innerHTML = list.map(value => `<label class="choice"><input type="checkbox" name="${name}" value="${escapeHtml(value)}"><span>${escapeHtml(value)}</span></label>`).join('');
@@ -166,7 +166,7 @@
   };
 
   // Build wizard steps in section DOM order, splitting rating criteria into individual pages.
-  const ratingKey = 'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · N/A = ไม่สามารถประเมินได้';
+  const ratingKey = 'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · ยังไม่มีประสบการณ์ / ประเมินไม่ได้';
   const addSectionSteps = (sectionIndex, ratingTarget = null) => {
     [...sections[sectionIndex].children].forEach(child => {
       if (child.classList.contains('question')) {

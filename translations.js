@@ -160,7 +160,7 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'ประเมินคุณครูผู้สอน': 'Teacher Evaluation',
     'ประเมินแอดมิน': 'Admin Evaluation',
     'ผลลัพธ์การเรียนและหลักสูตร': 'Learning Outcomes and Course',
-    'เลือกคะแนน 1–5 ในแต่ละข้อ': 'Choose a rating from 1–5 or N/A for each item.',
+    'เลือกคะแนน 1–5 ในแต่ละข้อ': 'Choose a rating from 1–5 or inconclusive for each item.',
     'ประสบการณ์การรับบริการ': 'Service Experience',
     'เลือกได้มากกว่า 1 ข้อ': 'Select all that apply.',
     'ข้อเสนอแนะเพิ่มเติม': 'Additional Comments',
@@ -214,7 +214,7 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'พัฒนาการด้านความรู้และทักษะของนักเรียนหลังจบคอร์ส': 'Student’s knowledge and skills development after the course',
     'ความมั่นใจและความสามารถในการลงมือทำด้วยตนเองของนักเรียน': 'Student’s confidence and ability to work independently',
     'ความคุ้มค่าของค่าเรียนเมื่อเทียบกับสิ่งที่นักเรียนได้รับ': 'Value for money compared with what the student received',
-    'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · N/A = ไม่สามารถประเมินได้': 'Rating scale: 1 = Very dissatisfied · 2 = Dissatisfied · 3 = Neutral · 4 = Satisfied · 5 = Very satisfied · N/A = Unable to assess',
+    'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · inconclusive': 'Rating scale: 1 = Very dissatisfied · 2 = Dissatisfied · 3 = Neutral · 4 = Satisfied · 5 = Very satisfied · inconclusive',
     '1. ตลอดระยะเวลาที่นักเรียนเรียนในคอร์สที่ผ่านมา ท่านเคยพบปัญหาใดบ้าง': '1. Which issues, if any, did you experience during the course?',
     '2. ปัจจัยใดมีผลต่อการตัดสินใจเรียนต่อหรือไม่เรียนต่อของท่าน': '2. Which factors affect your decision about continuing with another course?',
     'คุณครูดูแลนักเรียนไม่ทั่วถึง': 'The teacher did not give students enough attention',
@@ -266,7 +266,7 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'พึงพอใจมาก': 'Satisfied',
     'ไม่สามารถประเมินได้': 'Unable to assess',
     'ความคืบหน้าแบบประเมิน': 'Survey progress',
-    'เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ': 'Choose a rating from 1–5 or N/A (unable to assess) for each item.',
+    'เลือกคะแนน 1–5 หรือ ยังไม่มีประสบการณ์ / ประเมินไม่ได้ ในแต่ละข้อ': 'Choose a rating from 1–5 or inconclusive for each item.',
     'ข้อ ': 'Question '
 });
 

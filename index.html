@@ -17,7 +17,11 @@
   <div class="topbar"></div>
   <main class="wrap">
     <header class="hero">
-      <div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>CodeLab Thailand</span><div class="lang-toggle" role="group" aria-label="Choose language"><button type="button" class="lang-button active" data-language="th" aria-pressed="true">ไทย</button><button type="button" class="lang-button" data-language="en" aria-pressed="false">English</button></div></div>
+      <div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>CodeLab Thailand</span>
+        <div class="lang-toggle" role="group" aria-label="Choose language"><button type="button"
+            class="lang-button active" data-language="th" aria-pressed="true">ไทย</button><button type="button"
+            class="lang-button" data-language="en" aria-pressed="false">English</button></div>
+      </div>
       <div id="heroIntro">
         <div class="eyebrow">Course feedback</div>
         <h1>แบบประเมินความพึงพอใจหลังจบคอร์ส</h1>
@@ -25,7 +29,8 @@
         <p class="note">แบบประเมินนี้มี 31 ข้อ ใช้เวลาประมาณ 5–7 นาที ชื่อเล่นนักเรียนและข้อเสนอแนะเป็นคำถามไม่บังคับตอบ
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn-start" id="startSurveyBtn">เริ่มทำแบบประเมิน <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn-start" id="startSurveyBtn">เริ่มทำแบบประเมิน <span
+              aria-hidden="true">→</span></button>
         </div>
       </div>
       <div id="heroSection" class="hidden">
@@ -55,18 +60,24 @@
                 value="เมืองทองธานี"><span>เมืองทองธานี</span></label><label class="choice"><input type="radio"
                 name="branch" value="พระราม 2"><span>พระราม 2</span></label></div>
         </div>
-        <div class="question"><p class="qtitle">2. หลักสูตรที่นักเรียนเรียน <span class="required">จำเป็น</span></p>
+        <div class="question">
+          <p class="qtitle">2. หลักสูตรที่นักเรียนเรียน <span class="required">จำเป็น</span></p>
           <div class="choices cols">
             <label class="choice"><input type="radio" name="course" value="VEXGO" required><span>VEXGO</span></label>
             <label class="choice"><input type="radio" name="course" value="VEXIQ"><span>VEXIQ</span></label>
             <label class="choice"><input type="radio" name="course" value="PYTHON"><span>PYTHON</span></label>
             <label class="choice"><input type="radio" name="course" value="MakerZero"><span>MakerZero</span></label>
-            <label class="choice"><input type="radio" name="course" value="Pre-Competition VEX IQ"><span>Pre-Competition VEX IQ</span></label>
-            <label class="choice"><input type="radio" name="course" value="Competition VEX IQ"><span>Competition VEX IQ</span></label>
+            <label class="choice"><input type="radio" name="course" value="Pre-Competition VEX IQ"><span>Pre-Competition
+                VEX IQ</span></label>
+            <label class="choice"><input type="radio" name="course" value="Competition VEX IQ"><span>Competition VEX
+                IQ</span></label>
             <label class="choice"><input type="radio" name="course" value="V5"><span>V5</span></label>
-            <label class="choice"><input type="radio" name="course" value="อื่น ๆ" id="courseOtherChoice"><span>อื่น ๆ</span></label>
+            <label class="choice"><input type="radio" name="course" value="อื่น ๆ" id="courseOtherChoice"><span>อื่น
+                ๆ</span></label>
           </div>
-          <div id="courseOtherField" class="hidden"><label class="qtitle" for="course_other">โปรดระบุหลักสูตร <span class="required">จำเป็น</span></label><input class="text-input" id="course_other" name="course_other" type="text" placeholder="พิมพ์ชื่อหลักสูตร"></div>
+          <div id="courseOtherField" class="hidden"><label class="qtitle" for="course_other">โปรดระบุหลักสูตร <span
+                class="required">จำเป็น</span></label><input class="text-input" id="course_other" name="course_other"
+              type="text" placeholder="พิมพ์ชื่อหลักสูตร"></div>
         </div>
         <div class="question"><label class="qtitle" for="student_nickname">3. ชื่อเล่นนักเรียน <span
               class="hint-inline">ไม่บังคับตอบ</span></label><input class="text-input" id="student_nickname"
@@ -77,31 +88,38 @@
           <div class="section-num">02</div>
           <div>
             <h2>ประเมินคุณครูผู้สอน</h2>
-            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+            <p>เลือกคะแนน 1–5 หรือ ยังไม่มีประสบการณ์ / ประเมินไม่ได้ ในแต่ละข้อ</p>
           </div>
         </div>
-        <div class="question"><p class="qtitle">ชื่อคุณครูผู้สอน <span class="required">จำเป็น</span></p>
-          <div id="teacherChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อคุณครู</p></div>
+        <div class="question">
+          <p class="qtitle">ชื่อคุณครูผู้สอน <span class="required">จำเป็น</span></p>
+          <div id="teacherChoices" class="teacher-grid">
+            <p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อคุณครู</p>
+          </div>
         </div>
         <div id="teacherRatings"></div>
-        <div class="question"><label class="qtitle" for="teacher_suggestion">มีสิ่งใดที่ท่านอยากให้คุณครูปรับปรุงเพิ่มเติม <span
-              class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="teacher_suggestion"
-            name="teacher_suggestion" placeholder="ข้อเสนอแนะถึงคุณครู (ถ้ามี)"></textarea></div>
+        <div class="question"><label class="qtitle"
+            for="teacher_suggestion">มีสิ่งใดที่ท่านอยากให้คุณครูปรับปรุงเพิ่มเติม <span
+              class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="teacher_suggestion" name="teacher_suggestion"
+            placeholder="ข้อเสนอแนะถึงคุณครู (ถ้ามี)"></textarea></div>
       </section>
       <section class="section">
         <div class="section-head">
           <div class="section-num">03</div>
           <div>
             <h2>ประเมินแอดมิน</h2>
-            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+            <p>เลือกคะแนน 1–5 หรือ ยังไม่มีประสบการณ์ / ประเมินไม่ได้ ในแต่ละข้อ</p>
           </div>
         </div>
-        <div class="question"><p class="qtitle">ชื่อแอดมินผู้ประสานงาน <span class="required">จำเป็น</span></p>
-          <div id="adminChoices" class="teacher-grid"><p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อแอดมิน</p></div>
+        <div class="question">
+          <p class="qtitle">ชื่อแอดมินผู้ประสานงาน <span class="required">จำเป็น</span></p>
+          <div id="adminChoices" class="teacher-grid">
+            <p class="hint">กรุณาเลือกสาขาก่อน เพื่อแสดงรายชื่อแอดมิน</p>
+          </div>
         </div>
         <div id="adminRatings"></div>
-        <div class="question"><label class="qtitle" for="admin_suggestion">มีสิ่งใดที่ท่านอยากให้แอดมินปรับปรุงเพิ่มเติม <span
-              class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="admin_suggestion" name="admin_suggestion"
+        <div class="question"><label class="qtitle" for="admin_suggestion">มีสิ่งใดที่ท่านอยากให้แอดมินปรับปรุงเพิ่มเติม
+            <span class="hint-inline">ไม่บังคับตอบ</span></label><textarea id="admin_suggestion" name="admin_suggestion"
             placeholder="ข้อเสนอแนะถึงแอดมิน (ถ้ามี)"></textarea></div>
       </section>
       <section class="section">
@@ -109,7 +127,7 @@
           <div class="section-num">04</div>
           <div>
             <h2>ผลลัพธ์การเรียนและหลักสูตร</h2>
-            <p>เลือกคะแนน 1–5 หรือ N/A (ไม่สามารถประเมินได้) ในแต่ละข้อ</p>
+            <p>เลือกคะแนน 1–5 หรือ ยังไม่มีประสบการณ์ / ประเมินไม่ได้ ในแต่ละข้อ</p>
           </div>
         </div>
         <div id="learningRatings"></div>
