@@ -1,13 +1,13 @@
 :root {
-    --ink: #292847;
-    --muted: #77768a;
-    --yellow: #ffd43b;
-    --yellow-dark: #e7ba2c;
-    --pale: #fff6d6;
+    --ink: #202124;
+    --muted: #62666d;
+    --yellow: #EF443A;
+    --yellow-dark: #d9362e;
+    --pale: #fff0ef;
     --line: #e8e6ee;
-    --surface: #f8f7fb;
+    --surface: #ffffff;
     --paper: #ffffff;
-    --bg: #fffaf0;
+    --bg: #ffffff;
     --radius: 24px;
 }
 
@@ -56,13 +56,23 @@ textarea {
 }
 
 .brandmark {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--yellow);
-    box-shadow: 0 4px 0 var(--yellow-dark);
+    width: 44px;
+    height: 44px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #EF443A;
+    text-decoration: none;
+}
+
+.brand-wordmark {
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .14em;
 }
 
 .eyebrow {
@@ -88,8 +98,8 @@ textarea {
     margin-top: 17px;
     padding: 12px 16px;
     border-radius: 16px;
-    background: #fff1c2;
-    color: #66551b;
+    background: #fff0ef;
+    color: #8f2d27;
     font-size: 13px;
 }
 
@@ -110,14 +120,14 @@ textarea {
     border: 0;
     border-radius: 999px;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 4px 0 var(--yellow-dark);
     font: 600 17px "Prompt", sans-serif;
     cursor: pointer;
 }
 
 .btn-start:hover {
-    background: #ffca1b;
+    background: #EF443A;
 }
 
 .btn-start:active {
@@ -132,7 +142,7 @@ textarea {
     margin-left: auto;
     padding: 4px;
     border-radius: 999px;
-    background: #f0edf5;
+    background: #f2f0f4;
 }
 
 .lang-button {
@@ -140,14 +150,14 @@ textarea {
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: var(--muted);
+    color: #000000;
     font: 600 12px "Prompt", sans-serif;
     cursor: pointer;
 }
 
 .lang-button.active {
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 2px 0 var(--yellow-dark);
 }
 
@@ -209,7 +219,7 @@ form {
     height: 35px;
     border-radius: 50%;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     font-weight: 800;
 }
 
@@ -243,7 +253,7 @@ form {
 }
 
 .required {
-    color: #dc5275;
+    color: #EF443A;
 }
 
 .hint,
@@ -286,18 +296,19 @@ form {
 
 .choice:hover {
     border-color: var(--yellow-dark);
-    background: #fffdf5;
+    background: #fff8f7;
 }
 
 .choice:has(input:checked) {
     border-color: var(--yellow);
     background: var(--pale);
+    color: var(--ink);
 }
 
 .choice input {
     flex: 0 0 auto;
     margin: 0;
-    accent-color: #d3a400;
+    accent-color: #EF443A;
 }
 
 .choice span {
@@ -314,7 +325,7 @@ textarea {
     border: 2px solid var(--line);
     border-radius: 16px;
     background: #fff;
-    color: var(--ink);
+    color: #000000;
     outline: none;
     transition: .15s;
 }
@@ -322,7 +333,7 @@ textarea {
 .text-input:focus,
 textarea:focus {
     border-color: var(--yellow-dark);
-    box-shadow: 0 0 0 3px #ffc40030;
+    box-shadow: 0 0 0 3px #EF443A30;
 }
 
 textarea {
@@ -380,7 +391,7 @@ textarea {
     padding: 7px 10px;
     border: 2px solid var(--line);
     border-radius: 999px;
-    background: #fff;
+    background: #ffffff;
     color: var(--ink);
     font-size: 14px;
     text-align: center;
@@ -388,19 +399,19 @@ textarea {
 }
 
 .scale label:hover span {
-    border-color: var(--yellow-dark);
+    border-color: var(--yellow);
     transform: translateY(-2px);
 }
 
 .scale input:checked+span {
-    border-color: var(--yellow-dark);
-    background: var(--yellow);
+    border-color: var(--yellow);
+    background: var(--pale);
     color: var(--ink);
     transform: scale(1.05);
 }
 
 .scale label:focus-within span {
-    outline: 3px solid #ffc40060;
+    outline: 3px solid #EF443A60;
 }
 
 /* Wizard */
@@ -409,10 +420,10 @@ textarea {
     position: relative;
     overflow: hidden;
     padding: 26px 26px 24px;
-    border: 2px solid #f0edf5;
+    border: 2px solid var(--line);
     border-radius: 28px;
     background: #fff;
-    box-shadow: 0 8px 0 #eeebf2;
+    box-shadow: 0 8px 0 #f3f1f5;
 }
 
 .wizard-page .question {
@@ -465,8 +476,8 @@ textarea {
 }
 
 .btn-back {
-    background: #efedf5;
-    color: var(--ink);
+    background: #EFEDF5;
+    color: #000000;
 }
 
 .btn-back:disabled {
@@ -476,12 +487,12 @@ textarea {
 
 .btn-next {
     background: var(--yellow);
-    color: var(--ink);
+    color: #EFEDF5;
     box-shadow: 0 4px 0 var(--yellow-dark);
 }
 
 .btn-next:hover {
-    background: #ffca1b;
+    background: #EF443A;
 }
 
 .btn-next:active,
@@ -501,14 +512,14 @@ textarea {
     border: 0;
     border-radius: 999px;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 4px 0 var(--yellow-dark);
     font: 600 18px "Prompt", sans-serif;
     cursor: pointer;
 }
 
 .submit:hover {
-    background: #ffca1b;
+    background: #EF443A;
 }
 
 .submit:disabled {
@@ -541,7 +552,7 @@ textarea {
     margin: 0 auto 15px;
     border-radius: 50%;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 5px 0 var(--yellow-dark);
     font-size: 26px;
 }
@@ -565,8 +576,8 @@ textarea {
     bottom: 22px;
     padding: 11px 16px;
     border-radius: 12px;
-    background: var(--ink);
-    color: #fff;
+    background: var(--yellow);
+    color: #ffffff;
     font-size: 13px;
     opacity: 0;
     pointer-events: none;
@@ -686,21 +697,22 @@ textarea {
 }
 
 .teacher-card:hover {
-    border-color: #9eafff;
+    border-color: #EF443A;
     transform: translateY(-2px);
 }
 
 .teacher-card:has(input:checked) {
-    border-color: var(--blue);
+    border-color: var(--yellow);
     background: var(--pale);
-    box-shadow: 0 0 0 2px #4263eb20;
+    color: var(--ink);
+    box-shadow: 0 0 0 2px #EF443A20;
 }
 
 .teacher-card input {
     position: absolute;
     top: 10px;
     right: 10px;
-    accent-color: var(--blue);
+    accent-color: var(--yellow);
 }
 
 .teacher-photo,
@@ -709,13 +721,13 @@ textarea {
     height: 84px;
     border-radius: 50%;
     object-fit: cover;
-    background: var(--pale);
+    background: #ffffff;
 }
 
 .teacher-avatar-fallback {
     display: grid;
     place-items: center;
-    color: var(--blue-dark);
+    color: #000000;
     font-size: 28px;
     font-weight: 700;
 }
@@ -733,4 +745,11 @@ textarea {
     .teacher-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+.brand-logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
 }
