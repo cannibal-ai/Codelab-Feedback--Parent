@@ -18,8 +18,8 @@
         { name: 'ครูอ้อม', photo: 'teacher/5.jpg' }, { name: 'ครูโม', photo: 'teacher/6.jpg' },
         { name: 'ครูเป้', photo: 'teacher/7.jpg' }, { name: 'ครูกาย', photo: 'teacher/8.jpg' },
         { name: 'ครูแน็ค', photo: 'teacher/9.jpg' }, { name: 'ครูแพรวรุ่ง', photo: 'teacher/10.jpg' },
-        { name: 'ครูเป้', photo: 'teacher/11.jpg' }, { name: 'ครูเช็ค', photo: 'teacher/12.jpg' },
-        { name: 'ครูป่าน', photo: 'teacher/13.jpg' }
+        { name: 'ครูเช็ค', photo: 'teacher/11.jpg' }, { name: 'ครูป่าน', photo: 'teacher/12.jpg' },
+        { name: 'ครูนุ่น', photo: 'teacher/13.jpg' }
       ]
     }
   };

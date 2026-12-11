@@ -189,6 +189,7 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'ครูแพรวรุ่ง': 'Teacher Praewrung',
     'ครูเช็ค': 'Teacher Check',
     'ครูป่าน': 'Teacher Pan',
+    'ครูนุ่น': 'Teacher Noon',
     'โปรดระบุหลักสูตร': 'Please specify the course',
     'พิมพ์ชื่อหลักสูตร': 'Enter the course name',
     'ระบุชื่อเล่น (ถ้าสะดวก)': 'Enter a nickname (optional)',
